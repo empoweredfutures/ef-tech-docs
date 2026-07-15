@@ -1,43 +1,45 @@
 # Contributing
 
-This page details steps to setup you local environment and start on a new task
+This page explains how to set up your local environment, pick up work, create a
+branch, open a pull request, and review changes.
 
 ## Projects
 
-See [Projects](./projects.md) for a list and summary of current projects being worked on by the tech committee, you may work on 1 or more of these projects at any time and switch between them at your preference
+See [Projects](./projects.md) for a list and summary of current projects being
+worked on by the tech committee. You may contribute to one or more projects.
 
-## Picking up Tasks in Let’s Go
+## Planning Work
 
-Check the "To Be Started" tab for your committee to see tasks you can start working on
+EF uses Let's Go as the internal task-tracking tool and links it with GitHub
+Issues, Projects, and Milestones through the GitHub API. See
+[GitHub Issues, Projects, and Milestones](./github-planning.md) for the full
+workflow.
 
-- The project name is usually included at the beginning of a task’s name
-- Frontend and backend tasks have the FE and BE labels, respectively
+Before starting a change:
 
-How to assign yourself to a task:
+- Find or create the work item in Let's Go or GitHub, depending on where the
+  project lead is planning the work.
+- Make sure the Let's Go task is linked to the related GitHub Issue when both
+  records exist.
+- Confirm the issue has acceptance criteria.
+- Assign yourself when you start.
+- Add or sync the issue to the relevant GitHub Project.
+- Add a milestone if the work belongs to a release, sprint, launch, or project
+  phase.
+- Ask in the project Slack channel before taking work already assigned to
+  someone else.
 
-- You can freely assign yourself to any task under the “To be started” tab if the task has no other assignees. To see the list of assignees, click on the task card and navigate to the “Assignee” section under the task’s description.
-- To assign yourself, click on the blue pencil next to the “Assignee” title and select your name from the list of members.
-- If you see that the task of your interest is taken by someone else and if it’s a relatively new task, you can reach out to the member(s) assigned to it in Slack and ask if they would like to collaborate. Please do not assign yourself to the tasks that have other assignees without discussing it with the assignees first.
-- *You are encouraged to explore and contribute to any project within the EF community. Feel free to select any task that interests you; there's no need to confine yourself to just one application.*
+## Setup Your Local Development Environment
 
-
-
-How to update the status of the task:
-
-- When a task is created by a team lead, its default state is “To be started”.
-- Once a task is in progress (i.e., when the assigned developer starts working on it), the status should be changed to “In progress”.
-- Once a task has been completed (i.e., the associated PR has been merged), the status should be changed to “Completed”.
-- All members are responsible for maintaining the up-to-date status of their tasks.
-
-## Setup your local dev Environment
-
-Please see the initial setup guide [here](./edu/local-env-guides.md)
+Please see the initial setup guide [here](./edu/local-env-guides.md).
 
 ## Editor Config
 
-VSCode is the editor majority of the developers on the team are using and this document will assuming you are also using it.
+VSCode is the editor most developers on the team use, so these instructions
+assume VSCode.
 
-You are welcome to use other editors but you'll have to figure out how to gain the same level of features covered here in your editor.
+You are welcome to use another editor, but you will need equivalent formatting,
+linting, GitHub, Docker, and GraphQL support.
 
 ### Extensions
 
@@ -80,73 +82,117 @@ You are welcome to use other editors but you'll have to figure out how to gain t
 
 ### Cloning
 
-Once you have access to a repo you can clone it locally and start coding. Cloning can be done with the `git clone` command or with Github desktop.
+Once you have access to a repo, you can clone it locally and start coding.
+Cloning can be done with `git clone`, GitHub Desktop, or VSCode.
 
-You'll need a `.env` file for the repos to run correctly, you can find these files on your EF Google drive. You can find them under `Shared Drives > Technology & Innovation > Technology & Innovation Shared Space > env`.
+Most application repos require a `.env` file. You can find shared environment
+files in EF Google Drive under:
 
-Once you download a `.env` file place it in the root of it's project and rename it to just `.env`
+```text
+Shared Drives > Technology & Innovation > Technology & Innovation Shared Space > env
+```
+
+After downloading the right environment file, place it in the project root and
+rename it to `.env`.
 
 ### Branching
 
-Once you're ready to make some changes you'll need to create a branch first.
+EF uses Gitflow. Read [Gitflow Workflow](./gitflow.md) before creating your
+branch.
 
-VSCode provides git integration automatically: you can click the
-git branch button in the bottom left and choose `Create new branch`
+Start routine work from `staging`:
 
-The branch naming convention for both backend and frontend is `MMDD-<meaningful-name>`, where MM is the month and DD is the day of the branch was/is created
-
-Once a branch is created you can safely commit to it, **never commit to main directly - always commit to your own branch**.
-
-When you're ready to push your code to the remote repo, your command should look something like this:
-
+```bash
+git switch staging
+git pull origin staging
+git switch -c feature/123-add-mentor-search
 ```
-git push origin 0623-add-widget-feature
+
+Use these branch prefixes:
+
+- `feature/<issue-number>-<short-description>`
+- `bugfix/<issue-number>-<short-description>`
+- `docs/<short-description>`
+- `hotfix/<issue-number>-<short-description>`
+
+Never commit directly to `prod` or `staging`.
+
+When you are ready to push your code, use:
+
+```bash
+git push origin feature/123-add-mentor-search
 ```
 
 ### Making a PR
 
-When you're finished with your ticket you can then open a Pull Request on github.
+When your branch is ready, open a pull request on GitHub.
 
-Opening the repo's github page in a browser after committing will show a button to quickly make a PR with your branch, you can also make a PR directly in VSCode if you have the extension installed.
+Pull request targets:
 
-Naming the PR the same name as the branch is acceptable if the branch name is meaningful enough.
+- Feature, bugfix, and routine docs branches target `staging`.
+- Production updates target `prod` from `staging`.
+- Hotfix branches target `prod`.
 
-You should also write a description for your PR and provide additional info (such as links to design pages or the TMA task link) to help reviewers understand your work / changes, if your PR depends on another PR or a backend change be sure to make note of this.
+Your pull request should include:
 
-Take advantage of the many labels available on the GitHub repo to add descriptors such as `needs reviewer`, `not ready yet`, or `dependency` to provide quick information to reviewers.
+- A summary of what changed.
+- A linked issue, such as `Closes #123`.
+- Screenshots or recordings for UI changes.
+- Testing notes.
+- Any dependencies, follow-up work, or known limitations.
 
-Once you've posted your PR for review feel free to notify other devs on slack with a link to get some eyes on your work.
+Use draft pull requests for work that is not ready for review yet. Once the
+pull request is ready, request reviewers and move the issue to `In Review` on
+the GitHub Project.
 
 ### Merging a PR
 
-If your branch is out of date with `main` or if you have merge conflicts you'll need to pull the `main` branch into with yours and resolve conflicts.
+If your branch is out of date or has conflicts, update it from the target
+branch and resolve conflicts carefully.
 
-Pay close attention when resolving conflicts as it's possible that you may overwrite or undo a teammates work.
+For routine work, the target branch is usually `staging`:
 
-You must receive 2 approvals from teammates to merge your PR to `main`.
+```bash
+git switch staging
+git pull origin staging
+git switch feature/123-add-mentor-search
+git merge staging
+```
 
-You are not allowed to be a reviewer on a PR that you have worked on / committed to, exceptions can be made if your contributions are small or negligible.
+Pay close attention when resolving conflicts because it is possible to overwrite
+or undo a teammate's work.
 
-Anyone on the team is allowed to merge a PR if the PR has 2 approvals.
+Default merge expectations:
 
-When merging it is preferred that you use github's `squash and merge` function to keep the number of commits on the `main` branch low.
+- The pull request has the required approvals.
+- Required checks pass.
+- The pull request is linked to an issue when applicable.
+- The issue status is updated after merge.
+- Squash and merge is preferred unless the repo maintainers choose a different
+  strategy.
 
 ### Reviewing a PR
 
-Please help us progress with the development by reviewing PRs of other team members.
-Generally, we aim on getting at least two people to look over a PR and provide feedback and/or approval before merging it into `main` as a quality measure.
+Please help us progress with development by reviewing pull requests from other
+team members. Generally, we aim to have at least two people look over a PR and
+provide feedback and/or approval before merging.
 
-*It is essential for everyone to engage in reviewing the pull requests (PRs) of team members. Often, these reviews tend to pile up for team leads, making it a collective responsibility.*
+It is essential for everyone to review teammates' pull requests. Reviews often
+pile up for team leads, so this is a shared responsibility.
 
 To review an open PR:
 
-- Go to the GitHub repository and select the Pull Requests tab
-- Select a PR that needs more reviewers
-- Familiarize yourself with the task the PR is addressing, the task is usually linked in the PR description
-- Check out the PR's branch and install and run the application
-- Test if the PR meets the ticket's expectations, regarding both functionality and design
-- Look into the code changes of the commits in the PR. Is it well implemented, understandable and good quality code? Here is a very detailed description of [things you might want to look at](https://google.github.io/eng-practices/review/reviewer/looking-for.html) for inspiration.
+- Go to the GitHub repository and select the Pull Requests tab.
+- Select a PR that needs more reviewers.
+- Read the linked issue and acceptance criteria.
+- Check out the PR's branch and install and run the application.
+- Test if the PR meets the ticket's expectations for functionality and design.
+- Look into the code changes. Is it well implemented, understandable, and good
+  quality code? See Google's guide on
+  [what to look for in a review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
+  for inspiration.
 
-After your inspection, provide feedback in the PR by leaving comments. If you have found any bugs, inconsistencies, problems or concerns regarding the implementation or design, please describe your findings. The creator of the PR can then answer and/or make changes to the implementation.
-
-When you are satisfied with the implementation, you can give your approval through a respective comment or GitHub's approval functionality.
+After your inspection, provide feedback in the PR by leaving comments. If you
+find bugs, inconsistencies, problems, or implementation concerns, describe your
+findings clearly. When you are satisfied with the implementation, approve the PR
+through GitHub's review functionality.

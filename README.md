@@ -1,6 +1,7 @@
 # EF Tech Documentation
 
-This repo provides documentation for the EF tech stacks as well as onboarding and contributing information
+This repo provides documentation for EF technology projects, onboarding,
+contribution workflows, and shared engineering practices.
 
 ## Contents
 
@@ -8,9 +9,11 @@ This repo provides documentation for the EF tech stacks as well as onboarding an
 
 ### [Contributing](./contributing.md)
 
-### [Projects](./projects.md)
+### [Gitflow Workflow](./gitflow.md)
 
-### [Best Practices](./best-practices.md)
+### [GitHub Issues, Projects, and Milestones](./github-planning.md)
+
+### [Projects](./projects.md)
 
 ### [Glossary](./glossary.md)
 
